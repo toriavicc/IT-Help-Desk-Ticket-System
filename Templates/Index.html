@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT Help Desk Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>IT Help Desk</h1>
+    <p>Technical Support Management Dashboard</p>
+</header>
+
+<div class="container">
+
+    <h2>Dashboard Overview</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Tickets</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Open</h3>
+            <p>{{ open_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <p>{{ progress_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Resolved</h3>
+            <p>{{ resolved_count }}</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Create Support Tickets</h2>
+
+    <form action="/submit" method="POST">
+
+        <label>Your Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Issue Category:</label>
+        <select name="category" required>
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+            <option value="Network">Network</option>
+            <option value="Account Access">Account Access</option>
+        </select>
+
+        <label>Priority:</label>
+        <select name="priority" required>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <label>Describe Your Issue:</label>
+        <textarea name="description" required></textarea>
+
+        <button type="submit">Submit Ticket</button>
+
+    </form>
+
+</div>
+
+<div class="panel">
+
+    <h2>Support Tickets</h2>
+
+    <table>
+
+        <tr>
+            <th>Ticket</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for ticket in tickets %}
+
+        <tr>
+            <td>#{{ ticket.id }}</td>
+            <td>{{ ticket.name }}</td>
+            <td>{{ ticket.category }}</td>
+
+            <td class="priority-{{ ticket.priority|lower }}">
+                {{ ticket.priority }}
+            </td>
+
+            <td>{{ ticket.status }}</td>
+
+            <td class="actions">
+
+                <form action="/update/{{ ticket.id }}"
+                      method="POST">
+
+                    <select name="status">
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                    <button type="submit">Update</button>
+
+                </form>
+
+                <form action="/delete/{{ ticket.id }}" method="POST">
+                    <button type="submit">Delete</button>
+
+                </form>
+
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="6">No tickets have been submitted.</td>
+        </tr>
+
+        {% endfor %}
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

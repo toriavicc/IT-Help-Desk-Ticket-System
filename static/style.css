@@ -1,0 +1,117 @@
+from enum import auto
+
+body {
+    front-family: Arial, sans-serif;
+    background-color: #f4f6fa;
+    margin: 0;
+    color: #202b3c
+}
+
+header {
+    background-color: #14243d;
+    color: white;
+    padding: 25px 40px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #667085;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: border-box;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border: 1px solid #d5dbe5;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+textarea {
+    mind-height: 90px;
+}
+
+button {
+    background: #2459a6;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button.hover {
+    background: #173e78;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #e8ebf0;
+}
+
+th {
+    background: #f4f6fa;
+}
+
+.priority-high {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.priority-low {
+    color: #27834b;
+    font-weight: bold;
+}
+
+.actions form {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .panel {
+        overflow-x: auto;
+    }
+}
