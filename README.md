@@ -31,3 +31,8 @@ Author
 Victoria Taylor
 
 Computer Science Student | Savannah State University
+
+## Dashboard Preview
+<img width="1245" height="493" alt="Screenshot 2026-12-18 213508" src="https://github.com/user-attachments/assets/6f799e1e-0f04-4fd9-8c46-a469c5d50344" />
+<img width="1227" height="581" alt="Screenshot 2026-12-18 213534" src="https://github.com/user-attachments/assets/6d78e438-da52-44ce-bd2c-60255607fa89" />
+<img width="1300" height="631" alt="Screenshot 2026-12-18 213301" src="https://github.com/user-attachments/assets/6924dd99-00fd-4018-913d-5b77cbeb4174" />
